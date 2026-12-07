@@ -1,0 +1,21 @@
+{
+  "name": "Calisthenics Telemetry OS",
+  "short_name": "CalisOS",
+  "description": "Plataforma web/PWA de calistenia com motor de desgaste em 3 eixos, periodização e árvore de habilidades.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090B0E",
+  "theme_color": "#0B0E11",
+  "lang": "pt-BR",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

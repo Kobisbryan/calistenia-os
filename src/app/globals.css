@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+ * Design System — "Dark Mode Técnico/Atlético" (04-ux-telas-design-system.md)
+ * Telemetria de Performance: superfícies estratificadas, 3 eixos neutros,
+ * semáforo separado dos canais, CTA Volt Lime e modo alto contraste outdoor.
+ * ========================================================================== */
+
+:root,
+.dark {
+  /* === Superfícies & Elevação (4 níveis) === */
+  --bg-canvas: #090b0e;
+  --bg-surface-1: #11151b;
+  --bg-surface-2: #181e27;
+  --bg-surface-3: #222b38;
+
+  /* Aliases compatíveis com referências alternativas de superfície */
+  --bg-canvas-alt: #0b0e11;
+  --bg-surface-alt-1: #12161c;
+  --bg-surface-alt-2: #191f27;
+
+  /* === Bordas & Divisores === */
+  --border-subtle: #1e2633;
+  --border-default: #2c3647;
+  --border-strong: #435269;
+  --border-focus: #a3e635;
+
+  /* === Tipografia (Ink) === */
+  --text-primary: #f4f7fa;
+  --text-secondary: #9aa7b8;
+  --text-muted: #68768a;
+  --text-inverse: #090b0e;
+
+  /* === Ação Primária (Brand Accent — Volt Lime) === */
+  --brand-primary: #a3e635;
+  --brand-hover: #bef264;
+  --brand-active: #84cc16;
+  --brand-subtle: rgba(163, 230, 53, 0.14);
+
+  /* === 3 Eixos de Desgaste (Canais Neutros de Identidade) === */
+  --axis-muscular: #3b82f6;
+  --axis-muscular-ink: #60a5fa;
+  --axis-muscular-bg: rgba(59, 130, 246, 0.14);
+
+  --axis-articular: #14b8a6;
+  --axis-articular-ink: #2dd4bf;
+  --axis-articular-bg: rgba(20, 184, 166, 0.14);
+
+  --axis-neural: #a855f7;
+  --axis-neural-ink: #c084fc;
+  --axis-neural-bg: rgba(168, 85, 247, 0.14);
+
+  /* === Semáforo de Status (Seguro / Atenção / Sobrecarga) === */
+  --status-safe: #22c55e;
+  --status-safe-ink: #4ade80;
+  --status-safe-bg: rgba(34, 197, 94, 0.14);
+
+  --status-warning: #f59e0b;
+  --status-warning-ink: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.16);
+
+  --status-overload: #ef4444;
+  --status-overload-ink: #f87171;
+  --status-overload-bg: rgba(239, 68, 68, 0.16);
+
+  /* === Badges de Natureza (arm_type) === */
+  --arm-sa-bg: rgba(20, 184, 166, 0.18);
+  --arm-sa-ink: #2dd4bf;
+  --arm-sa-border: rgba(45, 212, 191, 0.4);
+
+  --arm-ba-bg: rgba(148, 163, 184, 0.14);
+  --arm-ba-ink: #cbd5e1;
+  --arm-ba-border: rgba(148, 163, 184, 0.3);
+
+  --arm-exp-bg: rgba(168, 85, 247, 0.18);
+  --arm-exp-ink: #c084fc;
+  --arm-exp-border: rgba(192, 132, 252, 0.4);
+
+  --arm-bal-bg: rgba(56, 189, 248, 0.16);
+  --arm-bal-ink: #38bdf8;
+  --arm-bal-border: rgba(56, 189, 248, 0.38);
+
+  /* === Blocos de Periodização (Mesociclos) === */
+  --meso-accumulation: #3b82f6;
+  --meso-strength: #a855f7;
+  --meso-skill: #14b8a6;
+  --meso-peaking: #f59e0b;
+  --meso-deload: #64748b;
+
+  /* === Tokens compatíveis shadcn/ui === */
+  --background: var(--bg-canvas);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface-1);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface-2);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--text-inverse);
+  --secondary: var(--bg-surface-2);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--bg-surface-2);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--bg-surface-3);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--status-overload);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-default);
+  --input: var(--border-default);
+  --ring: var(--border-focus);
+  --radius: 0.625rem;
+}
+
+/* === Modo Alto Contraste Outdoor (Toggle Mobile para Sol Forte no Parque) === */
+.outdoor-contrast {
+  --bg-canvas: #000000;
+  --bg-surface-1: #0b0e12;
+  --bg-surface-2: #141920;
+  --bg-surface-3: #1f2733;
+  --border-subtle: #334155;
+  --border-default: #475569;
+  --border-strong: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --brand-primary: #bef264;
+  --brand-hover: #d9f99d;
+}
+
+@theme inline {
+  /* Cores semânticas de superfície */
+  --color-canvas: var(--bg-canvas);
+  --color-surface-1: var(--bg-surface-1);
+  --color-surface-2: var(--bg-surface-2);
+  --color-surface-3: var(--bg-surface-3);
+
+  /* Bordas */
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-focus: var(--border-focus);
+
+  /* Ink */
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+
+  /* Brand (Volt Lime) */
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-subtle: var(--brand-subtle);
+
+  /* 3 Eixos de Desgaste */
+  --color-axis-muscular: var(--axis-muscular);
+  --color-axis-muscular-ink: var(--axis-muscular-ink);
+  --color-axis-muscular-bg: var(--axis-muscular-bg);
+
+  --color-axis-articular: var(--axis-articular);
+  --color-axis-articular-ink: var(--axis-articular-ink);
+  --color-axis-articular-bg: var(--axis-articular-bg);
+
+  --color-axis-neural: var(--axis-neural);
+  --color-axis-neural-ink: var(--axis-neural-ink);
+  --color-axis-neural-bg: var(--axis-neural-bg);
+
+  /* Semáforo */
+  --color-status-safe: var(--status-safe);
+  --color-status-safe-ink: var(--status-safe-ink);
+  --color-status-safe-bg: var(--status-safe-bg);
+
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-ink: var(--status-warning-ink);
+  --color-status-warning-bg: var(--status-warning-bg);
+
+  --color-status-overload: var(--status-overload);
+  --color-status-overload-ink: var(--status-overload-ink);
+  --color-status-overload-bg: var(--status-overload-bg);
+
+  /* Mesociclos */
+  --color-meso-accumulation: var(--meso-accumulation);
+  --color-meso-strength: var(--meso-strength);
+  --color-meso-skill: var(--meso-skill);
+  --color-meso-peaking: var(--meso-peaking);
+  --color-meso-deload: var(--meso-deload);
+
+  /* Compatibilidade shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Famílias tipográficas */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-default);
+  }
+
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* === Utilitários de Telemetria === */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Padrão listrado diagonal para barra acima de 100% (acessível para daltonismo) */
+.bg-overload-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--status-overload),
+    var(--status-overload) 6px,
+    rgba(127, 29, 29, 0.9) 6px,
+    rgba(127, 29, 29, 0.9) 12px
+  );
+}
+
+/* Padrão hachurado para semana de Deload */
+.bg-deload-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(100, 116, 139, 0.25),
+    rgba(100, 116, 139, 0.25) 6px,
+    rgba(30, 38, 51, 0.5) 6px,
+    rgba(30, 38, 51, 0.5) 12px
+  );
+}
+
+/* === Scrollbar Discreta === */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-default) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-default);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
+}

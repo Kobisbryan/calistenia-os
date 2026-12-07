@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kobisbryan.github.io/calistenia-os/sitemap.xml

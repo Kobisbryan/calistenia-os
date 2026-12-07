@@ -1,0 +1,16 @@
+# Configuração oficial do Firebase App Hosting (Google Cloud Run gerenciado)
+# Conecte o repositório GitHub Kobisbryan/calistenia-os em:
+# https://console.firebase.google.com -> Build -> App Hosting -> Create backend
+runConfig:
+  minInstances: 0
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NODE_ENV
+    value: production
+    availability:
+      - BUILD
+      - RUNTIME
